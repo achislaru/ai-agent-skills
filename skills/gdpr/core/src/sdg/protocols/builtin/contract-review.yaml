@@ -1,0 +1,33 @@
+schema: 1
+id: contract-review
+name: "Contract review"
+version: 1.0.0
+author: builtin
+locale_scope: [ro_RO, md_MD]
+triggers: ["review contract", "revizuiește contractul", "analyze this contract"]
+inputs:
+  - role: contract
+    formats: [pdf, docx, txt]
+    expected_entities: [PERSON, RO_CNP, RO_CUI, ORGANIZATION, LOCATION]
+classification:
+  data_class: special_category       # contracts may contain a national ID
+required_path: local
+steps:
+  - { id: detect, op: detect }
+  - { id: review, op: ai_local, prompt_ref: review_local, expects_output: text }
+  - { id: out, op: emit, handling: local_only }
+prompts:
+  local:
+    review_local: |
+      Summarise the key clauses of the contract below and flag any risky or
+      unusual terms (liability, termination, penalties, auto-renewal).
+      {{contract}}
+  cloud: {}
+output:
+  contains_pii: false
+  destination: file
+audit:
+  category: legal
+  retention_class: standard
+hitl:
+  art22_decision: false

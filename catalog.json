@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "skills": [
+    {
+      "id": "gdpr",
+      "name": "Sensitive Data Guard",
+      "version": "0.2.0",
+      "platforms": {
+        "claude-code": "skills/gdpr/claude-code",
+        "codex": "skills/gdpr/codex"
+      },
+      "path": "skills/gdpr"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install core and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e "skills/gdpr/core[dev]"
+          python -m spacy download ro_core_news_lg
+      - name: Test shared GDPR engine
+        run: python -m pytest -q skills/gdpr/core/tests
+      - name: Test repository structure and bootstrap safety
+        run: python -m pytest -q tests
+      - name: Validate protocol library
+        run: |
+          for protocol in skills/gdpr/core/src/sdg/protocols/builtin/*.yaml; do
+            sdg protocol validate --file "$protocol"
+          done
+      - name: Check launch scripts
+        run: |
+          bash -n install.sh
+          bash -n skills/gdpr/codex/install.sh
+          bash -n skills/gdpr/claude-code/install.sh
+          python -m py_compile \
+            skills/gdpr/bootstrap/doctor.py \
+            skills/gdpr/bootstrap/install.py \
+            skills/gdpr/codex/scripts/doctor.py \
+            skills/gdpr/claude-code/scripts/doctor.py

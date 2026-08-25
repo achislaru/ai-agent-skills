@@ -1,0 +1,7 @@
+interface:
+  display_name: "Sensitive Data Guard"
+  short_description: "Fail-closed PII routing for Codex"
+  brand_color: "#0F766E"
+  default_prompt: "Use $sensitive-data-guard to process this local file without exposing personal data to Codex."
+policy:
+  allow_implicit_invocation: true

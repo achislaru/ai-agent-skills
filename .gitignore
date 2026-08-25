@@ -1,0 +1,23 @@
+.DS_Store
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.test-venv/
+.runtime/
+dist/
+build/
+
+# Sensitive Data Guard machine-local state
+*.db
+*.db-shm
+*.db-wal
+*.key
+passport.json
+audit/
+quarantine/
+conversations/
+sessions/
+.env
+.env.*
