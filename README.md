@@ -8,6 +8,7 @@ Claude Code și Codex.
 | Skill | Claude Code | Codex | Stare |
 | --- | --- | --- | --- |
 | [GDPR / Sensitive Data Guard](skills/gdpr/README.md) | Da | Da | Beta |
+| [M2C1 / Agentic Coding Loop](skills/m2c1/README.md) | Da | Da | Adaptare publică |
 
 ## Instalare rapidă
 
@@ -33,6 +34,13 @@ cer confirmare; `--yes` confirmă toate etapele.
 ./install.sh --platform both --yes
 ```
 
+M2C1 are un installer separat, fără dependențe de sistem:
+
+```bash
+./skills/m2c1/install.sh --platform codex
+# sau: claude-code / both
+```
+
 ## Principii
 
 - Fiecare skill are un nucleu comun și adaptoare separate pentru fiecare agent.
@@ -50,6 +58,9 @@ skills/
     bootstrap/     verificare și instalare
     claude-code/   SKILL.md și hook Claude Code
     codex/         SKILL.md și metadata Codex
+  m2c1/
+    claude-code/   protocolul upstream și șabloanele sale
+    codex/         adaptarea nativă pentru Codex
 ```
 
 Consultați [CONTRIBUTING.md](CONTRIBUTING.md) înainte de a adăuga un skill nou.

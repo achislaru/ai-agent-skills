@@ -10,6 +10,16 @@
         "codex": "skills/gdpr/codex"
       },
       "path": "skills/gdpr"
+    },
+    {
+      "id": "m2c1",
+      "name": "M2C1 Agentic Coding Loop",
+      "version": "1.0.0",
+      "platforms": {
+        "claude-code": "skills/m2c1/claude-code",
+        "codex": "skills/m2c1/codex"
+      },
+      "path": "skills/m2c1"
     }
   ]
 }

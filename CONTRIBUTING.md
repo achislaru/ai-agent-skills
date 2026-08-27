@@ -1,6 +1,7 @@
 # Contribuții
 
-Un skill nou se adaugă sub `skills/<nume>/` și trebuie să conțină:
+Un skill nou se adaugă sub `skills/<nume>/`. Pentru skill-urile cu runtime comun,
+structura recomandată este:
 
 ```text
 core/          implementarea comună, dacă există
@@ -9,6 +10,11 @@ claude-code/   distribuția Claude Code
 codex/         distribuția Codex
 README.md      scop, instalare, limite și exemple
 ```
+
+Un skill exclusiv procedural poate păstra distribuții autonome în
+`claude-code/` și `codex/`, fără directoare `core/` sau `bootstrap/`, dacă nu
+există cod ori dependențe comune reale. Fiecare distribuție trebuie să rămână
+autonomă după instalare.
 
 ## Cerințe
 

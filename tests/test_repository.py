@@ -3,11 +3,13 @@ from __future__ import annotations
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 GDPR = ROOT / "skills/gdpr"
+M2C1 = ROOT / "skills/m2c1"
 
 
 def load_module(name: str, path: Path):
@@ -23,6 +25,10 @@ def test_catalog_points_to_two_distributions():
     gdpr = next(item for item in catalog["skills"] if item["id"] == "gdpr")
     assert gdpr["platforms"]["codex"] == "skills/gdpr/codex"
     assert gdpr["platforms"]["claude-code"] == "skills/gdpr/claude-code"
+
+    m2c1 = next(item for item in catalog["skills"] if item["id"] == "m2c1")
+    assert m2c1["platforms"]["codex"] == "skills/m2c1/codex"
+    assert m2c1["platforms"]["claude-code"] == "skills/m2c1/claude-code"
 
 
 @pytest.mark.parametrize("platform", ["codex", "claude-code"])
@@ -83,3 +89,52 @@ def test_no_real_identity_markers_in_repository():
             except UnicodeDecodeError:
                 continue
             assert not any(value in text for value in prohibited), path
+
+
+@pytest.mark.parametrize(
+    ("platform", "skill_name"),
+    [("codex", "m2c1-codex"), ("claude-code", "m2c1")],
+)
+def test_m2c1_distribution_is_complete(platform, skill_name):
+    folder = M2C1 / platform
+    skill = (folder / "SKILL.md").read_text(encoding="utf-8")
+    assert skill.startswith("---\n")
+    assert f"name: {skill_name}" in skill
+    assert (folder / "install.sh").is_file()
+
+
+def test_m2c1_preserves_upstream_and_codex_adaptation():
+    attribution = (M2C1 / "UPSTREAM.md").read_text(encoding="utf-8")
+    assert "3edd0fbf53b3c0eb704664de36658e8953482bad" in attribution
+    assert (M2C1 / "claude-code/orchestration-workflow.md").is_file()
+    assert (M2C1 / "claude-code/artifact-templates/task-file.md").is_file()
+    assert (M2C1 / "codex/references/workflow.md").is_file()
+    assert (M2C1 / "codex/agents/openai.yaml").is_file()
+    assert not any(path.name == ".git" for path in M2C1.rglob(".git"))
+
+
+@pytest.mark.parametrize("platform", ["codex", "claude-code", "both"])
+def test_m2c1_installer_dry_run_is_read_only(tmp_path, platform):
+    codex_home = tmp_path / "codex"
+    claude_home = tmp_path / "claude"
+    result = subprocess.run(
+        [
+            "bash",
+            str(M2C1 / "install.sh"),
+            "--platform",
+            platform,
+            "--dry-run",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+        env={
+            "PATH": "/usr/bin:/bin",
+            "HOME": str(tmp_path),
+            "CODEX_HOME": str(codex_home),
+            "CLAUDE_HOME": str(claude_home),
+        },
+    )
+    assert "[dry-run]" in result.stdout
+    assert not codex_home.exists()
+    assert not claude_home.exists()

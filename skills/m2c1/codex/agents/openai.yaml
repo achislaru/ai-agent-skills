@@ -1,0 +1,6 @@
+interface:
+  display_name: "M2C1 pentru Codex"
+  short_description: "Orchestrare nativă pentru proiecte software"
+  default_prompt: "Folosește $m2c1-codex pentru a transforma această idee într-un proiect planificat, implementat și verificat."
+policy:
+  allow_implicit_invocation: true
