@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "https://www.skool.com/agent-architects/classroom/93e0ef05",
+  "imported": [
+    {"id":"autoresearch-anything","repo":"https://github.com/grandamenium/autoresearch-anything","commit":"d668529268de240ee1cdf25c43ce585e8b25962f","license":"MIT","license_evidence":"README","platforms":["claude-code"]},
+    {"id":"blotato-posting","repo":"https://github.com/grandamenium/blotato-posting","commit":"d99d6d9a3b030a517d5296c3c05b0ff5e3388b86","license":"MIT","license_evidence":"README","platforms":["claude-code"]},
+    {"id":"cli-agent-tools","repo":"https://github.com/grandamenium/cli-agent-tools","commit":"a9b1897419709f727d9d1df76d22298f7f234640","license":"MIT","license_evidence":"README","platforms":["manual-collection"]},
+    {"id":"dream-skill","repo":"https://github.com/grandamenium/dream-skill","commit":"228634143517906e3407ecec827890aaf70d5a97","license":"MIT","license_evidence":"README","platforms":["claude-code"]},
+    {"id":"gws-meta-workflows","repo":"https://github.com/grandamenium/gws-meta-workflows","commit":"c4f0766fd7956f1796a8a9f2e1096d002071c096","license":"MIT","license_evidence":"README","platforms":["claude-code"]},
+    {"id":"multi-openclaw-agents","repo":"https://github.com/grandamenium/multi-openclaw-agents","commit":"32eef54000ad306cb19d07524a0ea6bdaf4dadaa","license":"MIT","license_evidence":"README","platforms":["openclaw"]},
+    {"id":"multimodal-rag","repo":"https://github.com/grandamenium/multimodal-rag","commit":"15612f332fb3bb45e6913596cc0781fa1390ec69","license":"MIT","license_evidence":"README","platforms":["claude-code"]},
+    {"id":"one-big-feature","repo":"https://github.com/grandamenium/one-big-feature","commit":"17a02e71178fdcb1b2d3dc4c7a369bf290c01be0","license":"MIT","license_evidence":"LICENSE","platforms":["claude-code","codex"]},
+    {"id":"programmatic-mcp","repo":"https://github.com/grandamenium/programmatic-mcp-skill","commit":"bc85e77c70a3438d5109dedb4652ac2ecf80844e","license":"MIT","license_evidence":"README","platforms":["claude-code"]},
+    {"id":"reminder-processor","repo":"https://github.com/grandamenium/reminder-processor-skill","commit":"6e93b14c658ab911d151d6ec4243c44abcc3dcdb","license":"MIT","license_evidence":"LICENSE","platforms":["claude-desktop-cowork"]},
+    {"id":"short-form-video-transcriber","repo":"https://github.com/grandamenium/short-form-video-transcriber","commit":"7eb0ba4805de52291d5baa36be1b71556fe7fb14","license":"MIT","license_evidence":"README+pyproject","platforms":["project"]},
+    {"id":"skill-optimizer","repo":"https://github.com/grandamenium/skill-optimizer","commit":"d6c8f65d54d6ebf14e44fcc27adf9ff64e2cdc18","license":"MIT","license_evidence":"README","platforms":["claude-code"]},
+    {"id":"social-media-insights","repo":"https://github.com/grandamenium/social-media-insights","commit":"a638c736814ccab9efd2c2ca1ba33b0f29874dca","license":"MIT","license_evidence":"LICENSE","platforms":["claude-code"]}
+  ],
+  "references_only": [
+    {"id":"claude-code-memory-skill","reason":"no-license","url":"https://github.com/grandamenium/claude-code-memory-skill"},
+    {"id":"nano-banana-2-skill","reason":"no-license","url":"https://github.com/grandamenium/nano-banana-2-skill"},
+    {"id":"general-task-agent-orchestration","reason":"no-license","url":"https://github.com/grandamenium/general-task-agent-orchestration"},
+    {"id":"ai-content-pipeline","reason":"no-license","url":"https://github.com/grandamenium/ai-content-pipeline"},
+    {"id":"infisical-skill","reason":"no-license","url":"https://github.com/grandamenium/infisical-skill"},
+    {"id":"local-ultrareview","reason":"no-license","url":"https://github.com/grandamenium/local-ultrareview"},
+    {"id":"openclaw-reliability-guide","reason":"document-only","url":"https://www.skool.com/agent-architects/classroom/93e0ef05?md=eea831715fb1445da23b32d881c469a8"},
+    {"id":"statusline-builder","reason":"document-only","url":"https://www.skool.com/agent-architects/classroom/93e0ef05?md=ff81b640f1e54db6887c231bde393bfe"},
+    {"id":"claude-code-schedule-guide","reason":"document-only","url":"https://www.skool.com/agent-architects/classroom/93e0ef05?md=e8c25538dcae4218b7e8191ba9429f48"},
+    {"id":"claude-managed-agents","reason":"document-only","url":"https://www.skool.com/agent-architects/classroom/93e0ef05?md=7e716905d424400e983cd87a17f66497"},
+    {"id":"agent-security-audit","reason":"document-only","url":"https://www.skool.com/agent-architects/classroom/93e0ef05?md=57b244d4ba5c498e8d34a763633d4e65"}
+  ]
+}

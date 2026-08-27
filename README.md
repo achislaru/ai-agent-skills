@@ -9,6 +9,7 @@ Claude Code și Codex.
 | --- | --- | --- | --- |
 | [GDPR / Sensitive Data Guard](skills/gdpr/README.md) | Da | Da | Beta |
 | [M2C1 / Agentic Coding Loop](skills/m2c1/README.md) | Da | Da | Adaptare publică |
+| [Agent Architects Community Pack](skills/agent-architects/README.md) | 10 + 2 colecții | One Big Feature | 13 importuri auditate |
 
 ## Instalare rapidă
 
@@ -41,6 +42,13 @@ M2C1 are un installer separat, fără dependențe de sistem:
 # sau: claude-code / both
 ```
 
+Colecția Agent Architects se instalează selectiv:
+
+```bash
+./skills/agent-architects/install.sh --list
+./skills/agent-architects/install.sh --skill one-big-feature --platform codex
+```
+
 ## Principii
 
 - Fiecare skill are un nucleu comun și adaptoare separate pentru fiecare agent.
@@ -61,6 +69,9 @@ skills/
   m2c1/
     claude-code/   protocolul upstream și șabloanele sale
     codex/         adaptarea nativă pentru Codex
+  agent-architects/
+    upstream/      snapshot-uri MIT auditate
+    codex/         adaptări Codex native
 ```
 
 Consultați [CONTRIBUTING.md](CONTRIBUTING.md) înainte de a adăuga un skill nou.

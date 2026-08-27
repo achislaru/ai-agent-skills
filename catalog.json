@@ -20,6 +20,17 @@
         "codex": "skills/m2c1/codex"
       },
       "path": "skills/m2c1"
+    },
+    {
+      "id": "agent-architects",
+      "name": "Agent Architects Community Pack",
+      "version": "1.0.0",
+      "platforms": {
+        "claude-code": "skills/agent-architects/upstream",
+        "codex": "skills/agent-architects/codex/one-big-feature",
+        "openclaw": "skills/agent-architects/upstream/multi-openclaw-agents"
+      },
+      "path": "skills/agent-architects"
     }
   ]
 }

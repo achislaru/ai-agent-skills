@@ -1,0 +1,6 @@
+interface:
+  display_name: "One Big Feature"
+  short_description: "Orchestrare Codex pentru o funcționalitate mare"
+  default_prompt: "Folosește $one-big-feature pentru a planifica, implementa și verifica această funcționalitate importantă."
+policy:
+  allow_implicit_invocation: true

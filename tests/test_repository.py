@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 GDPR = ROOT / "skills/gdpr"
 M2C1 = ROOT / "skills/m2c1"
+AGENT_ARCHITECTS = ROOT / "skills/agent-architects"
 
 
 def load_module(name: str, path: Path):
@@ -29,6 +30,12 @@ def test_catalog_points_to_two_distributions():
     m2c1 = next(item for item in catalog["skills"] if item["id"] == "m2c1")
     assert m2c1["platforms"]["codex"] == "skills/m2c1/codex"
     assert m2c1["platforms"]["claude-code"] == "skills/m2c1/claude-code"
+
+    community = next(
+        item for item in catalog["skills"] if item["id"] == "agent-architects"
+    )
+    assert community["platforms"]["codex"].endswith("codex/one-big-feature")
+    assert community["path"] == "skills/agent-architects"
 
 
 @pytest.mark.parametrize("platform", ["codex", "claude-code"])
@@ -138,3 +145,81 @@ def test_m2c1_installer_dry_run_is_read_only(tmp_path, platform):
     assert "[dry-run]" in result.stdout
     assert not codex_home.exists()
     assert not claude_home.exists()
+
+
+def test_agent_architects_manifest_has_audited_inventory():
+    manifest = json.loads(
+        (AGENT_ARCHITECTS / "manifest.json").read_text(encoding="utf-8")
+    )
+    imported = manifest["imported"]
+    references = manifest["references_only"]
+    assert len(imported) == 13
+    assert len(references) == 11
+    assert len({item["id"] for item in imported + references}) == 24
+    assert all(item["license"] == "MIT" for item in imported)
+    assert all(len(item["commit"]) == 40 for item in imported)
+    assert sum(item["reason"] == "no-license" for item in references) == 6
+
+
+def test_agent_architects_snapshots_are_complete_and_not_nested_repos():
+    manifest = json.loads(
+        (AGENT_ARCHITECTS / "manifest.json").read_text(encoding="utf-8")
+    )
+    for item in manifest["imported"]:
+        snapshot = AGENT_ARCHITECTS / "upstream" / item["id"]
+        if item["id"] == "programmatic-mcp":
+            snapshot = AGENT_ARCHITECTS / "upstream/programmatic-mcp-skill"
+        elif item["id"] == "reminder-processor":
+            snapshot = AGENT_ARCHITECTS / "upstream/reminder-processor-skill"
+        assert snapshot.is_dir(), item["id"]
+    assert not any(path.name == ".git" for path in AGENT_ARCHITECTS.rglob(".git"))
+
+
+def test_agent_architects_one_big_feature_codex_distribution():
+    folder = AGENT_ARCHITECTS / "codex/one-big-feature"
+    skill = (folder / "SKILL.md").read_text(encoding="utf-8")
+    assert skill.startswith("---\n")
+    assert "name: one-big-feature" in skill
+    assert ".codex/one-big-feature/<feature-slug>/" in skill
+    assert (folder / "agents/openai.yaml").is_file()
+    assert (folder / "commands/review-loop.md").is_file()
+    assert (folder / "templates/final-approval-packet.md").is_file()
+
+
+@pytest.mark.parametrize(
+    ("skill", "platform"),
+    [
+        ("one-big-feature", "codex"),
+        ("autoresearch-anything", "claude-code"),
+        ("multi-openclaw-agents", "openclaw"),
+    ],
+)
+def test_agent_architects_installer_dry_run_is_read_only(tmp_path, skill, platform):
+    codex_home = tmp_path / "codex"
+    claude_home = tmp_path / "claude"
+    openclaw_home = tmp_path / "openclaw"
+    result = subprocess.run(
+        [
+            "bash",
+            str(AGENT_ARCHITECTS / "install.sh"),
+            "--skill",
+            skill,
+            "--platform",
+            platform,
+            "--dry-run",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+        env={
+            "PATH": "/usr/bin:/bin",
+            "HOME": str(tmp_path),
+            "CODEX_HOME": str(codex_home),
+            "CLAUDE_HOME": str(claude_home),
+            "OPENCLAW_HOME": str(openclaw_home),
+        },
+    )
+    assert "[dry-run]" in result.stdout
+    assert not codex_home.exists()
+    assert not claude_home.exists()
+    assert not openclaw_home.exists()

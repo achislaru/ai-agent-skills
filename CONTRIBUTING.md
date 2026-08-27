@@ -16,6 +16,22 @@ Un skill exclusiv procedural poate păstra distribuții autonome în
 există cod ori dependențe comune reale. Fiecare distribuție trebuie să rămână
 autonomă după instalare.
 
+## Importuri comunitare
+
+Pentru cod sau skill-uri preluate din alt repository:
+
+1. Verificați o licență explicită înainte de copiere; un repository public fără
+   licență rămâne numai link extern.
+2. Înregistrați URL-ul, commitul exact și dovada licenței într-un manifest sau
+   fișier de atribuire.
+3. Nu copiați directorul `.git`, secrete, build artifacts ori date reale.
+4. Păstrați codul upstream separat de adaptările platformei, când diferențele
+   sunt semnificative.
+5. Adăugați limite explicite pentru mesaje, publicări, deploy, costuri,
+   credențiale, ștergeri și alte efecte externe.
+6. Installerul colecției trebuie să fie selectiv și `--dry-run`; nu executați
+   automat instalatoarele upstream.
+
 ## Cerințe
 
 1. Nu includeți secrete, credențiale sau date personale reale.
