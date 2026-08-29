@@ -6,11 +6,9 @@ faze. Skill-ul creează artefacte persistente — PRD, cercetare, decizii,
 planuri, task-uri și progres — astfel încât lucrul să poată continua după o
 compactare de context sau într-o sesiune nouă.
 
-Această distribuție pornește de la proiectul open-source
-[grandamenium/m2c1](https://github.com/grandamenium/m2c1) și adaugă o variantă
+Această distribuție pornește de la proiectul open-source și adaugă o variantă
 nativă pentru Codex, instrucțiuni pentru publicul român și limite mai clare
 pentru credențiale, costuri și acțiuni externe. Detaliile de proveniență sunt în
-[UPSTREAM.md](UPSTREAM.md).
 
 ## Ce am păstrat și ce am schimbat
 
