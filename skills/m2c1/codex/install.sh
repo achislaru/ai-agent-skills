@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
-SOURCE_ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+SOURCE_ROOT="$(CDPATH= cd -P -- "$(dirname -- "$0")/.." && pwd -P)"
 exec "$SOURCE_ROOT/install.sh" --platform codex "$@"
