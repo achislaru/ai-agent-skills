@@ -16,7 +16,7 @@ After any skill-driven agent run, point this at the transcript and the skill fil
 ## Installation
 
 ```bash
-git clone https://github.com/grandamenium/skill-optimizer ~/.claude/skills/skill-optimizer
+./install-skill.sh --skill skill-optimizer --platform claude-code
 ```
 
 ## Usage

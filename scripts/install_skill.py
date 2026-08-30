@@ -14,24 +14,6 @@ import sys
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = REPOSITORY_ROOT / "catalog.json"
 
-# Only distributions supported by the former selective installer have a known
-# legacy location.  Keeping this map explicit prevents a dangling symlink from
-# an unrelated checkout or a different skill from being treated as migratable.
-LEGACY_RELATIVE_SOURCES = {
-    ("autoresearch-anything", "claude-code"): "skills/agent-architects/upstream/autoresearch-anything",
-    ("blotato-posting", "claude-code"): "skills/agent-architects/upstream/blotato-posting",
-    ("dream", "claude-code"): "skills/agent-architects/upstream/dream-skill",
-    ("gws-meta-workflows", "claude-code"): "skills/agent-architects/upstream/gws-meta-workflows",
-    ("multi-openclaw-agents", "openclaw"): "skills/agent-architects/upstream/multi-openclaw-agents",
-    ("multimodal-rag", "claude-code"): "skills/agent-architects/upstream/multimodal-rag",
-    ("one-big-feature", "claude-code"): "skills/agent-architects/upstream/one-big-feature",
-    ("one-big-feature", "codex"): "skills/agent-architects/codex/one-big-feature",
-    ("programmatic-mcp", "claude-code"): "skills/agent-architects/upstream/programmatic-mcp-skill",
-    ("reminder-processor", "claude-desktop-cowork"): "skills/agent-architects/upstream/reminder-processor-skill/reminder-processor",
-    ("skill-optimizer", "claude-code"): "skills/agent-architects/upstream/skill-optimizer",
-    ("social-media-insights", "claude-code"): "skills/agent-architects/upstream/social-media-insights",
-}
-
 
 class InstallError(RuntimeError):
     """Raised when a requested installation is invalid or unsafe."""
@@ -104,40 +86,18 @@ def resolved_link_target(destination: Path) -> Path:
     return raw_target.resolve(strict=False)
 
 
-def legacy_source_for(skill_id: str, platform: str) -> Path | None:
-    relative = LEGACY_RELATIVE_SOURCES.get((skill_id, platform))
-    if relative is None:
-        return None
-    return (REPOSITORY_ROOT / relative).resolve(strict=False)
-
-
-def is_expected_legacy_link(destination: Path, legacy_source: Path | None) -> bool:
-    if legacy_source is None or not destination.is_symlink() or destination.exists():
-        return False
-    return resolved_link_target(destination) == legacy_source.resolve(strict=False)
-
-
 def ensure_link(
     destination: Path,
     source: Path,
     dry_run: bool,
-    legacy_source: Path | None = None,
 ) -> str:
     if destination.is_symlink():
         if resolved_link_target(destination) == source.resolve():
             return f"Deja instalat: {destination}"
-        if is_expected_legacy_link(destination, legacy_source):
-            if dry_run:
-                return (
-                    f"[dry-run] înlocuire link legacy {destination}\n"
-                    f"[dry-run] ln -s {source} {destination}"
-                )
-            destination.unlink()
-        else:
-            target = os.readlink(destination)
-            raise InstallError(
-                f"Refuz să înlocuiesc linkul existent: {destination} -> {target}"
-            )
+        target = os.readlink(destination)
+        raise InstallError(
+            f"Refuz să înlocuiesc linkul existent: {destination} -> {target}"
+        )
     elif destination.exists():
         raise InstallError(f"Refuz să înlocuiesc calea existentă: {destination}")
 
@@ -174,11 +134,6 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--skill", help="ID-ul skill-ului din catalog")
     parser.add_argument("--platform", help="platforma distribuției")
     parser.add_argument("--dry-run", action="store_true", help="nu scrie pe disc")
-    parser.add_argument(
-        "--migrate-legacy",
-        action="store_true",
-        help="permite înlocuirea linkului vechi exact pentru skill-ul selectat",
-    )
     args = parser.parse_args(argv)
 
     if not args.list and (not args.skill or not args.platform):
@@ -197,12 +152,7 @@ def main(argv: list[str] | None = None) -> int:
         destination = platform_root(args.platform) / install_name_for(
             args.skill, args.platform
         )
-        legacy_source = (
-            legacy_source_for(args.skill, args.platform)
-            if args.migrate_legacy
-            else None
-        )
-        print(ensure_link(destination, source, args.dry_run, legacy_source))
+        print(ensure_link(destination, source, args.dry_run))
         return 0
     except InstallError as error:
         print(str(error), file=sys.stderr)

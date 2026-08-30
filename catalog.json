@@ -1,8 +1,5 @@
 {
-  "schema": 2,
-  "sources": {
-    "agent-architects": "sources/agent-architects/manifest.json"
-  },
+  "schema": 3,
   "skills": [
     {
       "id": "gdpr",
@@ -37,48 +34,42 @@
       "name": "Autoresearch Anything",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/autoresearch-anything"},
-      "path": "skills/autoresearch-anything",
-      "source": "agent-architects"
+      "path": "skills/autoresearch-anything"
     },
     {
       "id": "blotato-posting",
       "name": "Blotato Posting",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/blotato-posting"},
-      "path": "skills/blotato-posting",
-      "source": "agent-architects"
+      "path": "skills/blotato-posting"
     },
     {
       "id": "dream",
       "name": "Dream",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/dream"},
-      "path": "skills/dream",
-      "source": "agent-architects"
+      "path": "skills/dream"
     },
     {
       "id": "gws-meta-workflows",
       "name": "GWS Meta-Workflows",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/gws-meta-workflows"},
-      "path": "skills/gws-meta-workflows",
-      "source": "agent-architects"
+      "path": "skills/gws-meta-workflows"
     },
     {
       "id": "multi-openclaw-agents",
       "name": "Multi OpenClaw Agents",
       "version": "1.0.0",
       "platforms": {"openclaw": "skills/multi-openclaw-agents"},
-      "path": "skills/multi-openclaw-agents",
-      "source": "agent-architects"
+      "path": "skills/multi-openclaw-agents"
     },
     {
       "id": "multimodal-rag",
       "name": "Multimodal RAG",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/multimodal-rag"},
-      "path": "skills/multimodal-rag",
-      "source": "agent-architects"
+      "path": "skills/multimodal-rag"
     },
     {
       "id": "one-big-feature",
@@ -88,296 +79,259 @@
         "claude-code": "skills/one-big-feature/claude-code",
         "codex": "skills/one-big-feature/codex"
       },
-      "path": "skills/one-big-feature",
-      "source": "agent-architects"
+      "path": "skills/one-big-feature"
     },
     {
       "id": "programmatic-mcp",
       "name": "Programmatic MCP",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/programmatic-mcp"},
-      "path": "skills/programmatic-mcp",
-      "source": "agent-architects"
+      "path": "skills/programmatic-mcp"
     },
     {
       "id": "reminder-processor",
       "name": "Reminder Processor",
       "version": "1.0.0",
       "platforms": {"claude-desktop-cowork": "skills/reminder-processor"},
-      "path": "skills/reminder-processor",
-      "source": "agent-architects"
+      "path": "skills/reminder-processor"
     },
     {
       "id": "short-form-video-transcriber",
       "name": "Short-Form Video Transcriber",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/short-form-video-transcriber"},
-      "path": "skills/short-form-video-transcriber",
-      "source": "agent-architects"
+      "path": "skills/short-form-video-transcriber"
     },
     {
       "id": "skill-optimizer",
       "name": "Skill Optimizer",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/skill-optimizer"},
-      "path": "skills/skill-optimizer",
-      "source": "agent-architects"
+      "path": "skills/skill-optimizer"
     },
     {
       "id": "social-media-insights",
       "name": "Social Media Insights",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/social-media-insights"},
-      "path": "skills/social-media-insights",
-      "source": "agent-architects"
+      "path": "skills/social-media-insights"
     },
     {
       "id": "aws-cli",
       "name": "AWS CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/aws-cli"},
-      "path": "skills/aws-cli",
-      "source": "agent-architects"
+      "path": "skills/aws-cli"
     },
     {
       "id": "azure-cli",
       "name": "Azure CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/azure-cli"},
-      "path": "skills/azure-cli",
-      "source": "agent-architects"
+      "path": "skills/azure-cli"
     },
     {
       "id": "blender-cli",
       "name": "Blender CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/blender-cli"},
-      "path": "skills/blender-cli",
-      "source": "agent-architects"
+      "path": "skills/blender-cli"
     },
     {
       "id": "docker-cli",
       "name": "Docker CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/docker-cli"},
-      "path": "skills/docker-cli",
-      "source": "agent-architects"
+      "path": "skills/docker-cli"
     },
     {
       "id": "ffmpeg-cli",
       "name": "FFmpeg CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/ffmpeg-cli"},
-      "path": "skills/ffmpeg-cli",
-      "source": "agent-architects"
+      "path": "skills/ffmpeg-cli"
     },
     {
       "id": "firebase-cli",
       "name": "Firebase CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/firebase-cli"},
-      "path": "skills/firebase-cli",
-      "source": "agent-architects"
+      "path": "skills/firebase-cli"
     },
     {
       "id": "fly-cli",
       "name": "Fly.io CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/fly-cli"},
-      "path": "skills/fly-cli",
-      "source": "agent-architects"
+      "path": "skills/fly-cli"
     },
     {
       "id": "gcloud-cli",
       "name": "Google Cloud CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/gcloud-cli"},
-      "path": "skills/gcloud-cli",
-      "source": "agent-architects"
+      "path": "skills/gcloud-cli"
     },
     {
       "id": "gh-copilot-cli",
       "name": "GitHub Copilot CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/gh-copilot-cli"},
-      "path": "skills/gh-copilot-cli",
-      "source": "agent-architects"
+      "path": "skills/gh-copilot-cli"
     },
     {
       "id": "github-cli",
       "name": "GitHub CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/github-cli"},
-      "path": "skills/github-cli",
-      "source": "agent-architects"
+      "path": "skills/github-cli"
     },
     {
       "id": "httpie-cli",
       "name": "HTTPie CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/httpie-cli"},
-      "path": "skills/httpie-cli",
-      "source": "agent-architects"
+      "path": "skills/httpie-cli"
     },
     {
       "id": "imagemagick-cli",
       "name": "ImageMagick CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/imagemagick-cli"},
-      "path": "skills/imagemagick-cli",
-      "source": "agent-architects"
+      "path": "skills/imagemagick-cli"
     },
     {
       "id": "jq-cli",
       "name": "jq CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/jq-cli"},
-      "path": "skills/jq-cli",
-      "source": "agent-architects"
+      "path": "skills/jq-cli"
     },
     {
       "id": "kubectl-cli",
       "name": "kubectl CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/kubectl-cli"},
-      "path": "skills/kubectl-cli",
-      "source": "agent-architects"
+      "path": "skills/kubectl-cli"
     },
     {
       "id": "netlify-cli",
       "name": "Netlify CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/netlify-cli"},
-      "path": "skills/netlify-cli",
-      "source": "agent-architects"
+      "path": "skills/netlify-cli"
     },
     {
       "id": "ngrok-cli",
       "name": "ngrok CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/ngrok-cli"},
-      "path": "skills/ngrok-cli",
-      "source": "agent-architects"
+      "path": "skills/ngrok-cli"
     },
     {
       "id": "opencli-cli",
       "name": "OpenCLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/opencli-cli"},
-      "path": "skills/opencli-cli",
-      "source": "agent-architects"
+      "path": "skills/opencli-cli"
     },
     {
       "id": "pandoc-cli",
       "name": "Pandoc CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/pandoc-cli"},
-      "path": "skills/pandoc-cli",
-      "source": "agent-architects"
+      "path": "skills/pandoc-cli"
     },
     {
       "id": "planetscale-cli",
       "name": "PlanetScale CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/planetscale-cli"},
-      "path": "skills/planetscale-cli",
-      "source": "agent-architects"
+      "path": "skills/planetscale-cli"
     },
     {
       "id": "playwright-cli",
       "name": "Playwright CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/playwright-cli"},
-      "path": "skills/playwright-cli",
-      "source": "agent-architects"
+      "path": "skills/playwright-cli"
     },
     {
       "id": "railway-cli",
       "name": "Railway CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/railway-cli"},
-      "path": "skills/railway-cli",
-      "source": "agent-architects"
+      "path": "skills/railway-cli"
     },
     {
       "id": "resend-cli",
       "name": "Resend CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/resend-cli"},
-      "path": "skills/resend-cli",
-      "source": "agent-architects"
+      "path": "skills/resend-cli"
     },
     {
       "id": "ripgrep-cli",
       "name": "ripgrep CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/ripgrep-cli"},
-      "path": "skills/ripgrep-cli",
-      "source": "agent-architects"
+      "path": "skills/ripgrep-cli"
     },
     {
       "id": "stripe-cli",
       "name": "Stripe CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/stripe-cli"},
-      "path": "skills/stripe-cli",
-      "source": "agent-architects"
+      "path": "skills/stripe-cli"
     },
     {
       "id": "supabase-cli",
       "name": "Supabase CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/supabase-cli"},
-      "path": "skills/supabase-cli",
-      "source": "agent-architects"
+      "path": "skills/supabase-cli"
     },
     {
       "id": "terraform-cli",
       "name": "Terraform CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/terraform-cli"},
-      "path": "skills/terraform-cli",
-      "source": "agent-architects"
+      "path": "skills/terraform-cli"
     },
     {
       "id": "turso-cli",
       "name": "Turso CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/turso-cli"},
-      "path": "skills/turso-cli",
-      "source": "agent-architects"
+      "path": "skills/turso-cli"
     },
     {
       "id": "twilio-cli",
       "name": "Twilio CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/twilio-cli"},
-      "path": "skills/twilio-cli",
-      "source": "agent-architects"
+      "path": "skills/twilio-cli"
     },
     {
       "id": "vercel-cli",
       "name": "Vercel CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/vercel-cli"},
-      "path": "skills/vercel-cli",
-      "source": "agent-architects"
+      "path": "skills/vercel-cli"
     },
     {
       "id": "wrangler-cli",
       "name": "Wrangler CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/wrangler-cli"},
-      "path": "skills/wrangler-cli",
-      "source": "agent-architects"
+      "path": "skills/wrangler-cli"
     },
     {
       "id": "yt-dlp-cli",
       "name": "yt-dlp CLI",
       "version": "1.0.0",
       "platforms": {"claude-code": "skills/yt-dlp-cli"},
-      "path": "skills/yt-dlp-cli",
-      "source": "agent-architects"
+      "path": "skills/yt-dlp-cli"
     }
   ]
 }

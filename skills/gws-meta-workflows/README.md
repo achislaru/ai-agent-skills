@@ -24,13 +24,7 @@ commands with read-only discovery and explicit write approvals.
 ## Installation
 
 ```bash
-# Clone into your Claude Code skills directory
-git clone https://github.com/YOUR_USERNAME/gws-meta-workflows.git ~/.claude/skills/gws-meta-workflows
-```
-
-Or copy directly:
-```bash
-cp -r gws-meta-workflows ~/.claude/skills/
+./install-skill.sh --skill gws-meta-workflows --platform claude-code
 ```
 
 ## Usage

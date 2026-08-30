@@ -10,7 +10,6 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 GDPR = ROOT / "skills/gdpr"
 M2C1 = ROOT / "skills/m2c1"
-AGENT_ARCHITECTS_SOURCES = ROOT / "sources/agent-architects"
 CATALOG_INSTALLER = ROOT / "scripts/install_skill.py"
 
 
@@ -35,10 +34,8 @@ def frontmatter_name(skill_path: Path) -> str:
 
 def test_catalog_points_to_distributions():
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-    assert catalog["schema"] == 2
-    assert catalog["sources"]["agent-architects"] == (
-        "sources/agent-architects/manifest.json"
-    )
+    assert catalog["schema"] == 3
+    assert "sources" not in catalog
 
     gdpr = next(item for item in catalog["skills"] if item["id"] == "gdpr")
     assert gdpr["platforms"]["codex"] == "skills/gdpr/codex"
@@ -61,22 +58,19 @@ def test_catalog_entries_are_independent_and_complete():
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     items = catalog["skills"]
     ids = [item["id"] for item in items]
-    imported = [item for item in items if item.get("source") == "agent-architects"]
 
     assert len(ids) == 45
     assert len(ids) == len(set(ids))
-    assert len(imported) == 43
-    assert "agent-architects" not in ids
-    assert not (ROOT / "skills/agent-architects").exists()
+    assert all("source" not in item for item in items)
     assert len(list((ROOT / "skills").rglob("SKILL.md"))) == 48
 
     for item in items:
         assert (ROOT / item["path"]).is_dir(), item["id"]
-        for distribution_path in item["platforms"].values():
+        for platform, distribution_path in item["platforms"].items():
             skill_path = ROOT / distribution_path / "SKILL.md"
             assert skill_path.is_file(), (item["id"], distribution_path)
-            if item.get("source") == "agent-architects":
-                assert frontmatter_name(skill_path) == item["id"]
+            expected_name = item.get("install_names", {}).get(platform, item["id"])
+            assert frontmatter_name(skill_path) == expected_name
 
 
 @pytest.mark.parametrize("platform", ["codex", "claude-code"])
@@ -188,38 +182,32 @@ def test_m2c1_installer_dry_run_is_read_only(tmp_path, platform):
     assert not claude_home.exists()
 
 
-def test_agent_architects_provenance_has_audited_inventory():
-    manifest = json.loads(
-        (AGENT_ARCHITECTS_SOURCES / "manifest.json").read_text(encoding="utf-8")
-    )
-    imported = manifest["imported"]
-    references = manifest["references_only"]
-    skill_ids = [skill_id for item in imported for skill_id in item["skill_ids"]]
+def test_third_party_notices_travel_with_each_distribution():
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-    catalog_imports = {
-        item["id"]
-        for item in catalog["skills"]
-        if item.get("source") == "agent-architects"
-    }
+    assert (ROOT / "THIRD_PARTY_NOTICES.md").is_file()
 
-    assert manifest["schema"] == 2
-    assert len(imported) == 13
-    assert len(references) == 11
-    assert len({item["id"] for item in imported + references}) == 24
-    assert len(skill_ids) == 43
-    assert len(skill_ids) == len(set(skill_ids))
-    assert set(skill_ids) == catalog_imports
-    assert all(item["license"] == "MIT" for item in imported)
-    assert all(len(item["commit"]) == 40 for item in imported)
-    assert sum(item["reason"] == "no-license" for item in references) == 6
+    for item in catalog["skills"]:
+        if item["id"] == "gdpr":
+            continue
+        for distribution_path in item["platforms"].values():
+            folder = ROOT / distribution_path
+            assert (folder / "LICENSE").is_file() or (
+                folder / "THIRD_PARTY_LICENSE.md"
+            ).is_file(), distribution_path
+
+    for relative in (
+        "skills/one-big-feature/claude-code/LICENSE",
+        "skills/one-big-feature/codex/LICENSE",
+    ):
+        notice = (ROOT / relative).read_text(encoding="utf-8")
+        assert "Copyright (c) 2026 Grand Amenium" in notice
 
 
-def test_imported_skills_are_not_nested_repositories():
+def test_skills_are_not_nested_repositories():
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     for item in catalog["skills"]:
-        if item.get("source") == "agent-architects":
-            skill_root = ROOT / item["path"]
-            assert not any(path.name == ".git" for path in skill_root.rglob(".git"))
+        skill_root = ROOT / item["path"]
+        assert not any(path.name == ".git" for path in skill_root.rglob(".git"))
 
 
 def test_one_big_feature_codex_distribution():
@@ -233,13 +221,13 @@ def test_one_big_feature_codex_distribution():
     assert (folder / "templates/final-approval-packet.md").is_file()
 
 
-def test_cli_imports_are_individual_skills_with_separate_bootstrap():
-    manifest = json.loads(
-        (AGENT_ARCHITECTS_SOURCES / "manifest.json").read_text(encoding="utf-8")
+def test_cli_tools_are_individual_skills_with_separate_bootstrap():
+    catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    cli_skill_ids = sorted(
+        item["id"] for item in catalog["skills"] if item["id"].endswith("-cli")
     )
-    cli_source = next(item for item in manifest["imported"] if item["id"] == "cli-agent-tools")
-    assert len(cli_source["skill_ids"]) == 31
-    for skill_id in cli_source["skill_ids"]:
+    assert len(cli_skill_ids) == 31
+    for skill_id in cli_skill_ids:
         folder = ROOT / "skills" / skill_id
         assert frontmatter_name(folder / "SKILL.md") == skill_id
         assert (folder / "bootstrap/install-tool.sh").is_file()
@@ -332,42 +320,17 @@ def test_catalog_installer_rejects_unsafe_install_name(install_name):
         installer.validate_install_name(install_name)
 
 
-def test_catalog_installer_migrates_only_dangling_legacy_link(tmp_path):
-    installer = load_module("catalog_installer_legacy", CATALOG_INSTALLER)
+def test_catalog_installer_refuses_dangling_symlink(tmp_path):
+    installer = load_module("catalog_installer_dangling", CATALOG_INSTALLER)
     source = tmp_path / "new-source"
     source.mkdir()
     destination = tmp_path / "installed"
-    legacy = tmp_path / "old/skills/agent-architects/upstream/autoresearch-anything"
-    destination.symlink_to(legacy, target_is_directory=True)
-
-    before = destination.readlink()
-    dry_run = installer.ensure_link(
-        destination, source, dry_run=True, legacy_source=legacy
-    )
-    assert "[dry-run]" in dry_run
-    assert destination.readlink() == before
-
-    installer.ensure_link(destination, source, dry_run=False, legacy_source=legacy)
-    assert destination.resolve() == source.resolve()
-
-
-def test_catalog_installer_refuses_unexpected_dangling_legacy_link(tmp_path):
-    installer = load_module("catalog_installer_wrong_legacy", CATALOG_INSTALLER)
-    source = tmp_path / "new-source"
-    source.mkdir()
-    destination = tmp_path / "installed"
-    wrong_legacy = tmp_path / "other/skills/agent-architects/upstream/wrong-skill"
-    expected_legacy = tmp_path / "repo/skills/agent-architects/upstream/right-skill"
-    destination.symlink_to(wrong_legacy, target_is_directory=True)
+    retired_target = tmp_path / "retired/source"
+    destination.symlink_to(retired_target, target_is_directory=True)
 
     with pytest.raises(installer.InstallError, match="Refuz"):
-        installer.ensure_link(
-            destination,
-            source,
-            dry_run=False,
-            legacy_source=expected_legacy,
-        )
-    assert destination.readlink() == wrong_legacy
+        installer.ensure_link(destination, source, dry_run=False)
+    assert destination.readlink() == retired_target
 
 
 def test_social_media_preflight_is_offline_and_live_runs_are_bounded(tmp_path):
@@ -466,9 +429,19 @@ def test_dream_entrypoint_routes_to_scoped_procedure():
     assert "scan transcripts belonging to other projects" in skill
 
 
-def test_old_product_name_is_not_published():
-    root_readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    catalog = (ROOT / "catalog.json").read_text(encoding="utf-8")
-    old_product_name = "Agent Architects Community " + "Pack"
-    assert old_product_name not in root_readme
-    assert old_product_name not in catalog
+def test_public_tree_has_no_retired_branding_or_backlinks():
+    forbidden = (
+        "agent" + " architects",
+        "agent" + "-architects",
+        "skoo" + "l.com/" + "agent" + "-architects",
+        "github.com/" + "grandamenium",
+    )
+    excluded = {".git", ".test-venv", ".venv", ".runtime"}
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or excluded & set(path.parts):
+            continue
+        try:
+            text = path.read_text(encoding="utf-8").lower()
+        except UnicodeDecodeError:
+            continue
+        assert not any(value in text for value in forbidden), path

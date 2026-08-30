@@ -12,14 +12,15 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "sources/agent-architects/manifest.json"
+CATALOG = ROOT / "catalog.json"
 MMRAG = ROOT / "skills/multimodal-rag"
 
 
 def cli_skill_ids() -> list[str]:
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    source = next(item for item in manifest["imported"] if item["id"] == "cli-agent-tools")
-    return source["skill_ids"]
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    return sorted(
+        item["id"] for item in catalog["skills"] if item["id"].endswith("-cli")
+    )
 
 
 def frontmatter_description(text: str) -> str:

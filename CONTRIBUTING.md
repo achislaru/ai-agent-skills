@@ -28,14 +28,14 @@ există cod ori dependențe comune reale. Fiecare platform path declarat în
 `catalog.json` trebuie să conțină propriul `SKILL.md` și să rămână autonom după
 instalare.
 
-## Importuri comunitare
+## Cod terț și licențiere
 
 Pentru cod sau skill-uri preluate din alt repository:
 
-1. Verificați o licență explicită înainte de copiere; un repository public fără
-   licență rămâne numai link extern.
-2. Înregistrați URL-ul, commitul exact și dovada licenței într-un manifest sau
-   fișier de atribuire.
+1. Verificați o licență explicită înainte de copiere; faptul că un repository
+   este public nu acordă singur drepturi de redistribuire.
+2. Înregistrați identificatorul proiectului, commitul exact și dovada licenței
+   în `THIRD_PARTY_NOTICES.md`, fără linkuri promoționale.
 3. Nu copiați directorul `.git`, secrete, build artifacts ori date reale.
 4. Păstrați codul upstream separat de adaptările platformei, când diferențele
    sunt semnificative.
@@ -44,6 +44,9 @@ Pentru cod sau skill-uri preluate din alt repository:
 6. Fiecare import devine un ID separat în `catalog.json`; un installer comun
    poate doar să selecteze distribuția și trebuie să ofere `--dry-run`.
    Nu executați automat instalatoarele upstream sau bootstrap-ul unui CLI.
+7. Fiecare distribuție autonomă trebuie să includă propria notificare de
+   licență, astfel încât aceasta să rămână prezentă când skill-ul este copiat
+   separat de repository.
 
 ## Cerințe
 

@@ -33,20 +33,14 @@ This skill uses a different pattern:
 
 ## Install
 
-Clone the repo anywhere your coding agent can read it:
+From the repository root:
 
 ```bash
-git clone https://github.com/grandamenium/one-big-feature.git
+./install-skill.sh --skill one-big-feature --platform codex
 ```
 
-For Claude Code, copy or symlink the skill into your local skills directory:
-
-```bash
-mkdir -p ~/.claude/skills
-ln -s "$(pwd)/one-big-feature" ~/.claude/skills/one-big-feature
-```
-
-For Codex or other harnesses, point the agent at `SKILL.md` and the `commands/` and `templates/` folders.
+The installer creates a safe symlink and refuses to overwrite an unrelated
+existing installation.
 
 ## Quick Start
 

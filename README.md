@@ -11,18 +11,18 @@ pentru Claude Code, Codex, Claude Desktop Cowork și OpenClaw.
 | --- | --- | --- |
 | [GDPR / Sensitive Data Guard](skills/gdpr/README.md) | Claude Code, Codex | Beta |
 | [M2C1 / Agentic Coding Loop](skills/m2c1/README.md) | Claude Code, Codex | Adaptare publică |
-| [Autoresearch Anything](skills/autoresearch-anything/README.md) | Claude Code | Import auditat |
-| [Blotato Posting](skills/blotato-posting/README.md) | Claude Code | Import auditat |
-| [Dream](skills/dream/README.md) | Claude Code | Import auditat |
-| [GWS Meta-Workflows](skills/gws-meta-workflows/README.md) | Claude Code | Import auditat |
-| [Multi OpenClaw Agents](skills/multi-openclaw-agents/README.md) | OpenClaw | Import auditat |
-| [Multimodal RAG](skills/multimodal-rag/README.md) | Claude Code | Import auditat |
-| [One Big Feature](skills/one-big-feature/README.md) | Claude Code, Codex | Import + adaptare Codex |
-| [Programmatic MCP](skills/programmatic-mcp/README.md) | Claude Code | Import auditat |
-| [Reminder Processor](skills/reminder-processor/README.md) | Claude Desktop Cowork | Import auditat |
+| [Autoresearch Anything](skills/autoresearch-anything/README.md) | Claude Code | Skill autonom |
+| [Blotato Posting](skills/blotato-posting/README.md) | Claude Code | Skill autonom |
+| [Dream](skills/dream/README.md) | Claude Code | Skill autonom |
+| [GWS Meta-Workflows](skills/gws-meta-workflows/README.md) | Claude Code | Skill autonom |
+| [Multi OpenClaw Agents](skills/multi-openclaw-agents/README.md) | OpenClaw | Skill autonom |
+| [Multimodal RAG](skills/multimodal-rag/README.md) | Claude Code | Skill autonom |
+| [One Big Feature](skills/one-big-feature/README.md) | Claude Code, Codex | Skill autonom, două distribuții |
+| [Programmatic MCP](skills/programmatic-mcp/README.md) | Claude Code | Skill autonom |
+| [Reminder Processor](skills/reminder-processor/README.md) | Claude Desktop Cowork | Skill autonom |
 | [Short-Form Video Transcriber](skills/short-form-video-transcriber/README.md) | Claude Code | Workflow-uri consolidate |
-| [Skill Optimizer](skills/skill-optimizer/README.md) | Claude Code | Import auditat |
-| [Social Media Insights](skills/social-media-insights/README.md) | Claude Code | Import auditat |
+| [Skill Optimizer](skills/skill-optimizer/README.md) | Claude Code | Skill autonom |
+| [Social Media Insights](skills/social-media-insights/README.md) | Claude Code | Skill autonom |
 
 ### Skill-uri CLI
 
@@ -44,12 +44,9 @@ installerul de skill-uri.
 | [Twilio CLI](skills/twilio-cli/SKILL.md) | [Vercel CLI](skills/vercel-cli/SKILL.md) | [Wrangler CLI](skills/wrangler-cli/SKILL.md) |
 | [yt-dlp CLI](skills/yt-dlp-cli/SKILL.md) |  |  |
 
-Cele 13 repository-uri auditate din comunitatea Agent Architects sunt publicate
-acum ca 43 de ID-uri de skill independente. `one-big-feature` are două
-distribuții, iar cele cinci workflow-uri dependente ale transcriberului au fost
-consolidate într-un singur skill autonom. Commiturile, licențele și resursele
-care au rămas numai referințe sunt în
-[`sources/agent-architects/`](sources/agent-architects/README.md).
+Catalogul publică 45 de ID-uri de skill independente. `one-big-feature` are
+două distribuții, iar workflow-urile dependente ale transcriberului sunt
+consolidate într-un singur skill autonom.
 
 Lista machine-readable completă este în [`catalog.json`](catalog.json).
 
@@ -75,10 +72,7 @@ Verifică o instalare fără modificări, apoi instalează skill-ul ales:
 ```
 
 Installerul citește `catalog.json`, creează numai un link simbolic și refuză să
-înlocuiască fișiere sau instalări care indică spre altă sursă. Migrarea unui
-link vechi devenit invalid este opt-in: adaugă `--migrate-legacy`. Chiar și
-atunci, linkul este înlocuit numai dacă ținta sa corespunde exact skill-ului și
-platformei selectate.
+înlocuiască fișiere sau instalări care indică spre altă sursă.
 
 Installerul complet pentru Sensitive Data Guard rămâne separat deoarece
 verifică și dependențele runtime:
@@ -115,8 +109,6 @@ skills/
     codex/                distribuția Codex
   gdpr/                   runtime comun + două distribuții
   m2c1/                   două distribuții procedurale
-sources/
-  agent-architects/       proveniență, audit și resurse nepublicate
 ```
 
 Consultați [CONTRIBUTING.md](CONTRIBUTING.md) înainte de a adăuga un skill nou.
@@ -125,5 +117,6 @@ fără a include date personale reale într-un issue public.
 
 ## Licență
 
-MIT — vezi [LICENSE](LICENSE). Importurile păstrează și dovezile de licență
-înregistrate în manifestul de proveniență.
+Codul Nova Cortex este publicat sub MIT — vezi [LICENSE](LICENSE). Componentele
+terțe își păstrează notificările aplicabile în directoarele distribuțiilor și
+în [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -9,6 +9,7 @@ compactare de context sau într-o sesiune nouă.
 Această distribuție pornește de la proiectul open-source și adaugă o variantă
 nativă pentru Codex, instrucțiuni pentru publicul român și limite mai clare
 pentru credențiale, costuri și acțiuni externe. Detaliile de proveniență sunt în
+[UPSTREAM.md](UPSTREAM.md).
 
 ## Ce am păstrat și ce am schimbat
 

@@ -5,8 +5,7 @@ A Claude Code skill that applies Andrej Karpathy's autoresearch pattern to ANY b
 ## Quick Start
 
 ```bash
-# Clone into your Claude Code skills directory
-git clone https://github.com/jamesgoldbach/autoresearch-anything.git ~/.claude/skills/autoresearch-anything
+./install-skill.sh --skill autoresearch-anything --platform claude-code
 
 # Invoke the skill in Claude Code
 /autoresearch-anything
